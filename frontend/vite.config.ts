@@ -33,7 +33,7 @@ export default defineConfig(({ mode }) => {
     ...(isProduction && {
       build: {
         target: 'es2022',
-        minify: 'esbuild',
+        minify: 'oxc',
       },
     } as Partial<UserConfig>),
   } as UserConfig

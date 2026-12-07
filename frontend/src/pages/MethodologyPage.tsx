@@ -8,6 +8,7 @@ import {
   Database,
   FlaskConical,
   GitBranch,
+  Globe2,
   Layers3,
   Scale,
   ShieldCheck,
@@ -22,11 +23,12 @@ const TABS = [
   { id: 'method', label: 'Method' },
   { id: 'diagnostics', label: 'Diagnostics' },
   { id: 'optimization', label: 'Optimization' },
+  { id: 'sdg', label: 'SDG & impact' },
   { id: 'verification', label: 'Verification & limits' },
 ]
 
 export function MethodologyPage() {
-  const [tab, setTab] = useState('method')
+  const [tab, setTab] = useState(() => (typeof window !== 'undefined' && window.location.hash === '#sdg' ? 'sdg' : 'method'))
   const { data: campus } = useCampus()
   const { data: health } = useHealth()
 
@@ -62,6 +64,7 @@ export function MethodologyPage() {
               {tab === 'method' && <MethodTab />}
               {tab === 'diagnostics' && <DiagnosticsTab />}
               {tab === 'optimization' && <OptimizationTab />}
+              {tab === 'sdg' && <SdgTab />}
               {tab === 'verification' && <VerificationTab />}
             </div>
           </Panel>
@@ -123,6 +126,139 @@ export function MethodologyPage() {
             <Provenance className="mt-2">Dataset: {campus?.campus.dataset_label ?? 'synthetic demo campus'} · {campus?.campus.source ?? 'seeded generator'}.</Provenance>
           </Panel>
         </div>
+      </div>
+    </div>
+  )
+}
+
+function SdgTab() {
+  const { data: campus } = useCampus()
+  const energy = campus ? `${fmtNumber(campus.baseline.energy_kwh, 0)} kWh/week` : 'the modelled kWh/week figure'
+
+  const items: {
+    code: string
+    name: string
+    target: string
+    claim: string
+    measured: string
+    screen: string
+    to: string
+  }[] = [
+    {
+      code: 'SDG 4',
+      name: 'Quality education',
+      target: 'Target 4.3 — equal access to affordable technical and higher education',
+      claim:
+        'A campus keeps teaching when a building, laboratory or instructor is lost, instead of cancelling the contact hours of the cohorts that can least afford to lose them.',
+      measured:
+        'Displaced sessions per scenario, hard issues remaining after recovery, and the independent 9-point audit of every plan (capacity, facility fit, room/teacher/cohort collisions, availability, operating window).',
+      screen: 'Simulation studio → recovery plans',
+      to: '/simulation',
+    },
+    {
+      code: 'SDG 9',
+      name: 'Industry, innovation and infrastructure',
+      target: 'Target 9.1 — resilient infrastructure; Target 9.5 — research and technological capability',
+      claim:
+        'Extracts capacity from the rooms and laboratories a university already owns before anyone signs a construction contract, and proves the result with an auditable integer-programming model rather than a spreadsheet edit.',
+      measured:
+        'Seat utilisation, active-room utilisation, seat headroom in the persisted campus model, and each plan’s solver status and audit result.',
+      screen: 'Schedule optimizer → plan audit',
+      to: '/optimizer',
+    },
+    {
+      code: 'SDG 11',
+      name: 'Sustainable cities and communities',
+      target: 'Target 11.2 — safe, affordable and accessible movement; Target 11.3 — participatory, integrated planning',
+      claim:
+        'Treats student movement as a first-class planning constraint, so a recovered timetable is not “valid on paper” but physically walkable between buildings.',
+      measured:
+        'Weekly student-distance, transitions per day, and tight or infeasible building transfers flagged by the movement engine at a stated 84 m/min walking assumption.',
+      screen: 'Digital campus → movement overlay',
+      to: '/campus',
+    },
+    {
+      code: 'SDG 12',
+      name: 'Responsible consumption and production',
+      target: 'Target 12.2 — sustainable management and efficient use of natural resources',
+      claim:
+        'Every candidate timetable carries a modelled energy figure, so recovery options are compared on energy as well as on feasibility instead of on conflict counts alone.',
+      measured: `Modelled weekly energy is ${energy} on the baseline and is recomputed for every scenario, every plan and every comparison row.`,
+      screen: 'Scenario comparison → energy rows',
+      to: '/comparison',
+    },
+    {
+      code: 'SDG 13',
+      name: 'Climate action',
+      target: 'Target 13.2 — integrate climate measures into policy, strategy and planning',
+      claim:
+        'The optimizer can be weighted toward lower modelled energy, which turns a climate intention into a planning objective that appears in the decision record.',
+      measured:
+        'The energy delta between baseline, disrupted scenario and each recovery plan in the Difference Engine and comparison matrix.',
+      screen: 'Method & evidence → optimization weights',
+      to: '/method',
+    },
+  ]
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h2 className="flex items-center gap-2 text-[15px] font-semibold text-ink">
+          <Globe2 className="h-4 w-4 text-cyan/80" /> Contribution to the Sustainable Development Goals
+        </h2>
+        <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+          MIRRORWORLD is an institutional-planning tool, so its SDG contribution is operational rather than rhetorical:
+          each goal below names the decision it changes and the exact figure in this application that shows the change.
+        </p>
+      </div>
+
+      <div className="space-y-2.5">
+        {items.map((item) => (
+          <div key={item.code} className="rounded-md border border-lineSoft bg-subtle p-3.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="chip border-cyan/30 bg-cyan/10 text-cyan">{item.code}</span>
+              <span className="text-[12px] font-semibold text-ink">{item.name}</span>
+              <Link to={item.to} className="ml-auto inline-flex items-center gap-1 text-[10px] text-cyan hover:underline">
+                {item.screen} <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+            <div className="mt-1 font-mono text-[8.5px] uppercase tracking-[0.06em] text-faint">{item.target}</div>
+            <p className="mt-2 text-[10.5px] leading-relaxed text-muted">{item.claim}</p>
+            <p className="mt-1.5 text-[10px] leading-relaxed text-faint">
+              <span className="font-medium text-muted">Measured by: </span>
+              {item.measured}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded border border-warning/25 bg-warning/[0.06] p-3.5">
+        <div className="flex items-center gap-2 text-[11px] font-medium text-warning">
+          <TriangleAlert className="h-3.5 w-3.5" /> What these claims deliberately do not say
+        </div>
+        <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">
+          Energy is a model estimate derived from room power ratings and scheduled hours — it is not metered consumption.
+          Movement is timetable-derived at a stated walking speed, not tracked pedestrian data. Today the dataset is a
+          disclosed synthetic campus; the SDG figures above are the definitions a real deployment would report, and every
+          number shown in the application is recomputed from the persisted model rather than typed in.
+        </p>
+      </div>
+
+      <div className="rounded border border-lineSoft p-3.5">
+        <h3 className="text-[12.5px] font-semibold text-ink">How this moves from prototype to a real campus</h3>
+        <ol className="mt-2 space-y-1.5 text-[10.5px] leading-relaxed text-muted">
+          {[
+            'Week 1–2 · Import one department’s real routine and room list into the existing model; nothing in the solver changes.',
+            'Week 3–6 · Run shadow planning next to the current process and compare conflicts, utilisation and modelled energy on the same definitions.',
+            'Week 7–10 · Hand the recovered timetable to the routine committee and record which recovery option they actually accepted, and why.',
+            'After the pilot · Scale to the faculty, then the university; the schema is portable to PostgreSQL and the API stays the same.',
+          ].map((step, index) => (
+            <li key={step} className="flex gap-2">
+              <span className="mt-0.5 font-mono text-[9px] text-cyan/70">{String(index + 1).padStart(2, '0')}</span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   )

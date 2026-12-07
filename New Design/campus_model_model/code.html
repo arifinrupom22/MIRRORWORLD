@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Model (MODEL) — MIRRORWORLD Campus Digital Twin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coral-accent': '#D94E28',
+        'gold-accent': '#FACC15',
+        'navy-ink': '#145348',
+        'success': '#047857',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'warning': '#B45309',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#145348',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D94E28',
+        'light-on-primary-container': '#121212',
+        'light-secondary': '#3B5E56',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2EFEA',
+        'light-on-secondary-container': '#0F3D35',
+        'light-tertiary': '#8A4319',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FDE8DF',
+        'light-on-tertiary-container': '#5C280B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F1EA',
+        'light-on-background': '#102A24',
+        'light-surface': '#F6F1EA',
+        'light-surface-dim': '#E7E0D5',
+        'light-surface-bright': '#FDFBF7',
+        'light-surface-container-lowest': '#FDFBF7',
+        'light-surface-container-low': '#EFE9E0',
+        'light-surface-container': '#E7E0D5',
+        'light-surface-container-high': '#DFD7CA',
+        'light-surface-container-highest': '#D5CEC3',
+        'light-on-surface': '#102A24',
+        'light-surface-variant': '#E7E0D5',
+        'light-on-surface-variant': '#455E57',
+        'light-outline': '#627871',
+        'light-outline-variant': '#D5CEC3',
+        'dark-primary': '#FACC15',
+        'dark-on-primary': '#111317',
+        'dark-primary-container': '#FACC15',
+        'dark-on-primary-container': '#111317',
+        'dark-secondary': '#E5E7EB',
+        'dark-on-secondary': '#111317',
+        'dark-secondary-container': '#242A33',
+        'dark-on-secondary-container': '#FACC15',
+        'dark-tertiary': '#F59E0B',
+        'dark-on-tertiary': '#111317',
+        'dark-tertiary-container': '#3B2E12',
+        'dark-on-tertiary-container': '#FDE68A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0D10',
+        'dark-on-background': '#F9FAFB',
+        'dark-surface': '#0B0D10',
+        'dark-surface-dim': '#07090B',
+        'dark-surface-bright': '#1B2028',
+        'dark-surface-container-lowest': '#14181E',
+        'dark-surface-container-low': '#101318',
+        'dark-surface-container': '#1B2028',
+        'dark-surface-container-high': '#242A33',
+        'dark-surface-container-highest': '#2E3540',
+        'dark-on-surface': '#F9FAFB',
+        'dark-surface-variant': '#242A33',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#2A313C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-metric': ['22px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .twin-grid-bg {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased dark:bg-dark-surface dark:text-dark-on-surface">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between p-3 dark:bg-dark-surface-container-low dark:border-dark-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center justify-between px-1 py-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-navy-ink text-light-on-primary flex items-center justify-center font-mono text-title-md font-bold dark:text-dark-on-primary">M</div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface tracking-tight leading-none dark:text-dark-on-surface">MIRRORWORLD</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant uppercase mt-0.5 dark:text-dark-on-surface-variant">CAMPUS DIGITAL TWIN</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" class="w-7 h-7 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md">keyboard_double_arrow_left</span>
+          </button>
+        </div>
+
+        <div class="p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-1 dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">ACADEMIC TERM</span>
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+          </div>
+          <span class="font-title text-body-md font-semibold text-light-on-surface dark:text-dark-on-surface">Fall 2026 · Week 7</span>
+          <span class="font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">SYNTHETIC DEMO DATASET</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="px-2 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">OPERATIONS</span>
+            <a href="../overview/Overview.html" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">dashboard</span><span class="font-label text-label-lg">Overview</span></span><span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container">LIVE</span></a>
+            <a href="../digital-campus/DigitalCampus.html" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">apartment</span><span class="font-label text-label-lg">Digital campus</span></span><span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container">MAP</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-2 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">DECISION ENGINES</span>
+            <a href="../simulation-studio/SimulationStudio.html" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">science</span><span class="font-label text-label-lg">Simulation studio</span></span><span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container">SIM</span></a>
+            <a href="../dependency-explorer/DependencyExplorer.html" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">hub</span><span class="font-label text-label-lg">Dependency explorer</span></span><span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container">GRAPH</span></a>
+            <a href="../schedule-optimizer/ScheduleOptimizer.html" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">tune</span><span class="font-label text-label-lg">Schedule optimizer</span></span><span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container">CP-SAT</span></a>
+            <a href="../mirror-ai/MirrorAI.html" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">auto_awesome</span><span class="font-label text-label-lg">Mirror AI</span></span><span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container">AI</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-2 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">ANALYSIS</span>
+            <a href="../scenario-comparison/ScenarioComparison.html" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">bar_chart</span><span class="font-label text-label-lg">Scenario comparison</span></span><span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container">DIFF</span></a>
+            <a href="../run-history/RunHistory.html" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">history</span><span class="font-label text-label-lg">Run history</span></span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-2 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">MODEL</span>
+            <a href="../campus-model/CampusModel.html" class="flex items-center justify-between px-2.5 py-2 rounded bg-light-secondary-container border border-coral-accent text-light-on-surface dark:bg-dark-secondary-container dark:border-gold-accent dark:text-dark-on-surface"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary">database</span><span class="font-label text-label-lg font-semibold">Campus model</span></span><span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant dark:text-dark-primary">MODEL</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-2 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">REFERENCE</span>
+            <a href="../method-evidence/MethodEvidence.html" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">menu_book</span><span class="font-label text-label-lg">Method &amp; evidence</span></span></a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-4">
+        <div class="p-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center gap-2.5 dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-success shrink-0"></span>
+          <div class="flex flex-col"><span class="font-mono text-label-sm text-success font-semibold">CP-SAT SOLVER READY</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">seed 42 · single worker</span></div>
+        </div>
+        <div class="px-2 py-1.5 flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-light-surface-container-high border border-light-outline-variant flex items-center justify-center font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface dark:border-dark-outline-variant">DO</div>
+          <div class="flex flex-col"><span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Demo operator</span><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SINGLE-OPERATOR MODE</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 twin-grid-bg">
+      <header class="h-16 px-6 bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between gap-4 sticky top-0 z-30 dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">MODEL</span>
+            <span class="text-light-on-surface-variant">&gt;</span>
+            <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Campus model</h1>
+          </div>
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant w-44 xl:w-64 dark:bg-dark-surface-container-low dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">search</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant flex-1 truncate dark:text-dark-on-surface-variant">Search campus, runs…</span>
+            <span class="font-mono text-label-sm px-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant dark:bg-dark-surface-container-lowest dark:text-dark-on-surface-variant dark:border-dark-outline-variant">⌘K</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant shrink-0 dark:bg-dark-surface-container-low dark:border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span class="font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface">FALL 2026 · WEEK 7 · synthetic dataset</span>
+          </div>
+          <div class="hidden lg:flex flex-col items-end font-mono text-label-sm text-light-on-surface-variant tabular-nums shrink-0 dark:text-dark-on-surface-variant">
+            <span>14:18 UTC</span>
+            <span>07 DEC</span>
+          </div>
+          <button type="button" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high dark:bg-dark-surface-container dark:text-dark-on-surface-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-title-md">dark_mode</span>
+            <span class="font-label text-label-lg">Dark Mode</span>
+          </button>
+          <button type="button" aria-label="Notifications" class="shrink-0 w-8 h-8 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high dark:bg-dark-surface-container dark:text-dark-on-surface-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-title-md">notifications</span>
+          </button>
+          <a href="../simulation-studio/SimulationStudio.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-primary border border-coral-accent hover:bg-light-secondary-container transition-colors duration-state-change dark:bg-dark-surface-container-lowest dark:text-dark-primary dark:border-gold-accent">
+            <span class="material-symbols-outlined text-title-md">add</span>
+            <span class="font-label text-label-lg">New simulation</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-6 max-w-7xl w-full mx-auto">
+        <!-- Resource Category Tabs -->
+        <section class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-label-sm">
+            <button type="button" class="px-3 py-1.5 rounded bg-light-secondary-container border border-coral-accent text-light-primary font-semibold dark:bg-dark-secondary-container dark:border-gold-accent dark:text-dark-primary">ROOMS &amp; LABS (24)</button>
+            <button type="button" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant dark:text-dark-on-surface-variant">TEACHERS (36)</button>
+            <button type="button" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant dark:text-dark-on-surface-variant">COURSES (42)</button>
+            <button type="button" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant dark:text-dark-on-surface-variant">GROUPS (28)</button>
+          </div>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-coral-accent transition-colors duration-state-change dark:bg-dark-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-title-md">add</span>
+            <span>Add Resource</span>
+          </button>
+        </section>
+
+        <!-- CRUD Table -->
+        <section class="p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4 dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+          <div class="w-full rounded-md border border-light-outline-variant overflow-x-auto dark:border-dark-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant dark:bg-dark-surface-container-low dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-2.5 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Room ID</th>
+                  <th scope="col" class="px-4 py-2.5 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Building</th>
+                  <th scope="col" class="px-4 py-2.5 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Type</th>
+                  <th scope="col" class="px-4 py-2.5 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Capacity</th>
+                  <th scope="col" class="px-4 py-2.5 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Power (kW)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-mono text-mono-sm tabular-nums">
+                <tr>
+                  <td class="px-4 py-3 font-semibold">A-102</td>
+                  <td class="px-4 py-3 font-body text-body-md">Academic Block A</td>
+                  <td class="px-4 py-3">Classroom</td>
+                  <td class="px-4 py-3">50</td>
+                  <td class="px-4 py-3">4.8 kW</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold">LAB-02</td>
+                  <td class="px-4 py-3 font-body text-body-md">Engineering Lab Wing</td>
+                  <td class="px-4 py-3">Laboratory</td>
+                  <td class="px-4 py-3">32</td>
+                  <td class="px-4 py-3">12.4 kW</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold">B-101</td>
+                  <td class="px-4 py-3 font-body text-body-md">Science Hall B</td>
+                  <td class="px-4 py-3">Lecture Hall</td>
+                  <td class="px-4 py-3">90</td>
+                  <td class="px-4 py-3">7.2 kW</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="px-6 py-3 border-t border-light-outline-variant bg-light-surface-container-lowest flex flex-wrap items-center justify-between gap-4 font-mono text-label-sm text-light-on-surface-variant dark:bg-dark-surface-container-lowest dark:text-dark-on-surface-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-4"><span>SYNTHETIC CAMPUS · NO OPERATIONAL DATA</span><span>CP-SAT SEED 42</span></div>
+        <div class="flex items-center gap-4"><a href="../method-evidence/MethodEvidence.html" class="hover:underline">Method &amp; limitations</a><a href="../run-history/RunHistory.html" class="hover:underline">Audit trail</a></div>
+      </footer>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('button').forEach(function (btn) {
+      if (btn.textContent.indexOf('Dark Mode') !== -1) {
+        btn.addEventListener('click', function () { document.documentElement.classList.toggle('dark'); });
+      }
+    });
+  </script>
+
+
+</body></html>

@@ -137,6 +137,8 @@ export function OperationsOverviewPage() {
         <PipelineStrip active="detect" />
       </div>
 
+      <JudgeStrip />
+
       <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         <KpiCard
           label="Available rooms"
@@ -719,5 +721,39 @@ function DiagnosticsModal({
         )}
       </div>
     </Modal>
+  )
+}
+
+function JudgeStrip() {
+  return (
+    <section
+      aria-label="Problem, recovery and SDG alignment"
+      className="mb-5 rounded-lg border border-cyan/20 bg-[linear-gradient(100deg,rgba(56,217,245,0.06),rgba(139,124,255,0.05)_55%,transparent)] px-4 py-3"
+    >
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="telemetry text-cyan/80">Problem → recovery → evidence</span>
+            <Badge tone="info">SDG 4</Badge>
+            <Badge tone="neutral">SDG 9</Badge>
+            <Badge tone="violet">SDG 11</Badge>
+            <Badge tone="success">SDG 12</Badge>
+            <Badge tone="warning">SDG 13</Badge>
+          </div>
+          <p className="mt-1.5 max-w-3xl text-[11.5px] leading-relaxed text-muted">
+            When a laboratory closes or enrolment jumps, the cascade — displaced cohorts, equipment clashes, workload
+            spikes, longer walks and wasted energy — stays invisible until teaching fails. MIRRORWORLD recomputes that
+            cascade from the persisted timetable, searches a CP-SAT recovery over the rooms and instructors the campus
+            already owns, and shows every trade-off with its evidence.
+          </p>
+        </div>
+        <Link
+          to="/method#sdg"
+          className="focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 self-start rounded-md border border-cyan/40 bg-panel px-3 text-[11px] font-medium text-cyan hover:border-cyan/70 xl:self-auto"
+        >
+          SDG alignment & impact <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+    </section>
   )
 }

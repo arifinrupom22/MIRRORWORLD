@@ -32,6 +32,21 @@ if _prod:
     )
 
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    ensure_schema()
+    db = SessionLocal()
+    try:
+        seeded = seed_if_empty(db)
+        seed_demo_scenarios(db)
+        if seeded:
+            print("[MIRRORWORLD] Seeded synthetic campus, baseline timetable and demo runs.")
+    finally:
+        db.close()
+    yield
+
+
 app = FastAPI(
     title="MIRRORWORLD API",
     description=(
@@ -52,21 +67,6 @@ app.add_middleware(
 )
 
 app.include_router(router)
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    ensure_schema()
-    db = SessionLocal()
-    try:
-        seeded = seed_if_empty(db)
-        seed_demo_scenarios(db)
-        if seeded:
-            print("[MIRRORWORLD] Seeded synthetic campus, baseline timetable and demo runs.")
-    finally:
-        db.close()
-    yield
 
 
 @app.get("/")
