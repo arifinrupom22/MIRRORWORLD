@@ -1,205 +1,201 @@
-# MIRRORWORLD — Smart Campus Digital Twin & Disruption Recovery Platform
+<p align="center">
+  <a href="https://mirrorworld-project-showcase.netlify.app/">
+    <img src="frontend/public/favicon.svg" alt="MIRRORWORLD logo" width="104" height="104">
+  </a>
+</p>
 
-**See the Impact. Simulate the Future. Optimize the Recovery.**
+<h1 align="center">MIRRORWORLD</h1>
 
-MIRRORWORLD models a university campus as a digital twin, detects baseline
-schedule conflicts, simulates disruptions (room closures, instructor absence,
-enrolment surges, policy changes), recovers the timetable with a Google OR-Tools
-CP-SAT optimizer, and compares baseline vs. recovery evidence — all computed
-from a persisted dataset, never hard-coded.
+<p align="center"><strong>A campus digital twin for disruption-aware scheduling and recovery.</strong></p>
 
-Central workflow: **MODEL → DETECT → SIMULATE → OPTIMIZE → COMPARE**
+<p align="center">
+  Model a campus. Explore what changes when disruption hits. Compare recovery plans with evidence.
+</p>
+
+<p align="center">
+  <a href="https://mirrorworld-project-showcase.netlify.app/"><img alt="Live demo" src="https://img.shields.io/badge/Live%20demo-Open-00AD9F?logo=netlify&logoColor=white"></a>
+  <a href="https://mirrorworld.onrender.com/api/health"><img alt="API health endpoint" src="https://img.shields.io/badge/API-health%20check-009688?logo=fastapi&logoColor=white"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white">
+  <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white">
+  <img alt="OR--Tools CP--SAT" src="https://img.shields.io/badge/Solver-OR--Tools%20CP--SAT-4285F4">
+</p>
+
+<p align="center">BCS ICT Fest 2026 · Project Showcase</p>
 
 ---
 
-## 1. Requirements
+## Live demo
 
-| Component | Version |
+| What | Link |
 | --- | --- |
-| Python | 3.11+ |
-| Node.js | 18+ (npm 9+) |
-| Disk | ~600 MB for Python wheels (OR-Tools bundles the CP-SAT solver) |
+| Web app | [mirrorworld-project-showcase.netlify.app](https://mirrorworld-project-showcase.netlify.app/) |
+| API | [mirrorworld.onrender.com](https://mirrorworld.onrender.com/) |
+| Health check | [/api/health](https://mirrorworld.onrender.com/api/health) |
+| Interactive API docs | [/docs](https://mirrorworld.onrender.com/docs) |
+| Source code | [GitHub repository](https://github.com/arifinrupom22/MIRRORWORLD) |
 
-No API keys are required. Mirror AI runs in deterministic mode without one;
-setting `MIRROR_AI_API_KEY` (see `backend/.env.example`) enables a language
-model on top of the same grounded data. The application is otherwise fully
-local and single-operator.
+## What is MIRRORWORLD?
 
-## 2. Run the application
+MIRRORWORLD models a university campus and its timetable so planners can explore the effects of a disruption before changing a schedule. Close a room or building, lose an instructor, or increase enrolment; the application recalculates the impact and searches for feasible recovery plans.
 
-### 2.1 Backend (FastAPI + CP-SAT)
+The workflow is:
+
+**MODEL → DETECT → SIMULATE → OPTIMIZE → COMPARE**
+
+The demo uses a disclosed synthetic campus dataset. Results are derived from the stored model and are not presented as real university data.
+
+## Explore the workspace
+
+| Workspace | What you can do |
+| --- | --- |
+| **Operations overview** | Review campus health, alerts, recommendations and key metrics. |
+| **Digital campus** | Explore the campus map, room activity and timetable-derived movement. |
+| **Simulation studio** | Define a disruption and see which sessions and resources are affected. |
+| **Schedule optimizer** | Generate and audit recovery plans with Google OR-Tools CP-SAT. |
+| **Scenario comparison** | Compare plans across feasibility, capacity, energy and movement measures. |
+| **Dependency explorer** | Trace relationships between campus resources and affected sessions. |
+| **Mirror AI** | Ask grounded questions about campus data and explore what-if proposals. |
+| **Campus model** | Inspect the buildings, rooms, instructors, cohorts and baseline timetable. |
+| **Run history** | Review saved scenarios and the audit trail. |
+| **Method & evidence** | Read the method, diagnostics, assumptions and known limits. |
+
+## How recovery works
+
+The optimizer searches for a valid timetable while respecting hard constraints:
+
+- Room and instructor availability
+- Room capacity and laboratory or equipment fit
+- Room, instructor and cohort collision prevention
+- Operating hours and campus policy
+
+Plans can also account for soft objectives such as energy use, active-room use and student movement. An independent audit checks each proposed plan, and the interface reports the solver status instead of presenting an unverified result as optimal.
+
+## Technology
+
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS, React Query and Zustand
+- **Backend:** Python, FastAPI, SQLAlchemy and SQLite (with a PostgreSQL-compatible schema)
+- **Optimization:** Google OR-Tools CP-SAT
+- **Deployment:** Netlify frontend and Render API
+- **Optional AI:** Google AI Studio; the deterministic mode works without an API key
+
+## Run locally
+
+### Requirements
+
+- Python 3.11 or newer
+- Node.js `^20.19.0` or `>=22.12.0` (required by Vite 8)
+- npm
+
+### 1. Start the backend
+
+From the repository root, create a virtual environment and install the backend packages:
 
 ```bash
 cd backend
-
-# one-time setup
 python -m venv .venv
-.venv/bin/pip install -r requirements.txt      # Windows: .venv\Scripts\pip install -r requirements.txt
-
-# start the API on http://127.0.0.1:8000
-.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-# Windows: .venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-On first start the API creates `backend/data/mirrorworld.db`, seeds the
-synthetic Fall 2026 · Week 7 campus (4 buildings, 24 rooms, 26 instructors,
-24 cohorts, 112 sessions) including a documented, reproducible set of baseline
-conflicts, and loads demo runs. Interactive API docs: <http://127.0.0.1:8000/docs>.
+Windows PowerShell:
 
-### 2.2 Frontend (React + TypeScript + Tailwind)
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+macOS / Linux:
+
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+On first start, the API creates the local database, seeds the synthetic campus and loads demo scenarios. API docs are available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+
+### 2. Start the frontend
+
+In a second terminal, from the repository root:
 
 ```bash
 cd frontend
 npm install
-npm run dev            # http://localhost:5173  (proxies /api to 127.0.0.1:8000)
+npm run dev
 ```
 
-Production build:
+Open [http://localhost:5173](http://localhost:5173). The local Vite configuration points API requests to `http://127.0.0.1:8000` by default.
+
+### Production build
 
 ```bash
-npm run build          # type-checks (tsc -b) then bundles to frontend/dist
+cd frontend
+npm run build
 ```
 
-### 2.3 Environment variables (all optional)
+The command type-checks the frontend and writes the production bundle to `frontend/dist`.
 
-| Variable | Component | Default | Purpose |
-| --- | --- | --- | --- |
-| `MIRRORWORLD_DATABASE_URL` | backend | `sqlite:///backend/data/mirrorworld.db` | Any SQLAlchemy URL (PostgreSQL works; schema is portable) |
-| `VITE_API_BASE` | frontend | `""` (same-origin, proxied) | Absolute API origin when the frontend is served separately |
-| `MIRROR_AI_PROVIDER` | backend | `google` | Provider adapter id (only `google` is implemented) |
-| `MIRROR_AI_API_KEY` | backend | unset | Google AI Studio key; unset means deterministic mode |
-| `MIRROR_AI_MODEL` | backend | `gemini-2.5-flash` | Primary model id — any model your key can use |
-| `MIRROR_AI_FALLBACK_MODEL` | backend | unset | Second model tried when the primary is unavailable |
-| `MIRROR_AI_TIMEOUT` / `MIRROR_AI_MAX_RETRIES` | backend | `30` / `1` | Provider transport limits; retries apply to 5xx and timeouts only |
-| `MIRROR_AI_BASE_URL` | backend | Google `v1beta` | Override only for a compatible gateway |
+## Configuration
 
-Gemma models are served by the same provider, so only the model id changes:
-`gemma-4-26b-a4b-it` (26B total, ~4B active) or `gemma-4-31b-it`. Gemma 4 runs
-with `thinkingLevel: minimal` because its default thinking budget made the hosted
-endpoint fail with HTTP 500, and thinking parts are never shown as answer text.
-Gemma 3 and older reject `systemInstruction`, so their system prompt is inlined.
+All environment variables are optional for local development. Without an AI key, Mirror AI uses the deterministic rule engine.
 
-Copy `backend/.env.example` to `backend/.env` to set these. The API parses
-`backend/.env` at startup (`backend/app/env.py`, no extra dependency), and a real
-environment variable always wins over the file, so a key added there takes
-effect on the next restart. The key is read by the API process only; it is never
-sent to the browser or included in a response body.
-
-### 2.4 Mirror AI modes, briefing and tools
-
-| Mode | Job | What answers when no key is set |
+| Variable | Used by | Purpose |
 | --- | --- | --- |
-| Ask | Direct grounded answers | rule engine over the same context |
-| Analyst | Bottlenecks, conflicts and risks, ranked with evidence | alerts + movement + recommendations |
-| What-if | A described disruption → validated proposal, never an edit | deterministic parser; confirmation still required |
-| Advisor | Options with benefits, risks and trade-offs | recommendation cards |
-| Research | How digital twins and CP-SAT work, separated from this project | curated explanation + project facts |
+| `VITE_API_BASE` | Frontend build | API origin when frontend and backend are hosted separately. Netlify sets this to the Render API URL. |
+| `MIRRORWORLD_DATABASE_URL` | Backend | SQLAlchemy database URL; defaults to the local SQLite database. |
+| `MIRROR_AI_PROVIDER` | Backend | AI provider adapter; currently `google`. |
+| `MIRROR_AI_API_KEY` | Backend | Optional Google AI Studio key. Keep it on the backend; never put it in frontend variables. |
+| `MIRROR_AI_MODEL` | Backend | Primary model; the example configuration uses `gemma-4-26b-a4b-it`. |
+| `MIRROR_AI_FALLBACK_MODEL` | Backend | Optional fallback model. |
+| `MIRROR_AI_TIMEOUT` / `MIRROR_AI_MAX_RETRIES` | Backend | Provider request timeout and retry count. |
 
-The **Campus Intelligence Briefing** (`GET /api/ai/briefing`) composes seven
-sections from the same services. A section with no data says *Insufficient data*
-and names the action that would produce it, rather than padding the panel. The
-**tool registry** (`GET /api/ai/tools`) is allowlisted and read-only;
-`execute_confirmed_scenario` is disabled there by policy, and scenario creation
-happens only through `POST /api/ai/proposal/apply` after explicit confirmation,
-which writes an audit record. Every answer also returns `reasoning` (evidence,
-sources, assumptions, limitations, next actions), `evidence_quality` labels and
-`tools` — what actually ran.
+To configure the backend locally, copy `backend/.env.example` to `backend/.env` and edit the values there. Real environment variables take precedence over `.env` values.
 
-## 3. Tests
+## Checks
+
+Backend tests:
 
 ```bash
 cd backend
-.venv/bin/python -m pytest tests -q      # Windows: .venv\Scripts\python -m pytest tests -q
+.venv/bin/python -m pytest tests -q
 ```
 
-81 tests cover dataset integrity, baseline conflict detection, disruption
-propagation, validation failures, extended scenario parameters, structured
-alerts, evidence-based recommendations, severity scoring, the seven server
-templates, optimizer hard-constraint compliance (capacity, facility fit,
-room/teacher/group double-booking, availability, operating window), solver
-timeout fallback, infeasibility reporting, cancellation, graph relationships,
-comparison arithmetic (zero denominators), canonical state snapshots, the
-Difference Engine, and the full HTTP workflow (create → optimize → poll →
-compare → difference → graph → history → CSV/HTML export). Nine of them cover
-the Mirror AI contract: deterministic answers when no key is configured,
-grounded numbers that match `/api/overview`, scenario scoping and 404s, the
-model and fallback paths against a stubbed transport, and the guarantee that
-the key never appears in a prompt or response.
+On Windows PowerShell, use:
+
+```powershell
+cd backend
+.\.venv\Scripts\python -m pytest tests -q
+```
 
 Frontend checks:
 
 ```bash
 cd frontend
-npm run build          # tsc -b + vite build
-npm run lint           # oxlint
+npm run build
+npm run lint
 ```
 
-## 4. Architecture
+## Project structure
 
-```
-backend/app/
-  models.py       SQLAlchemy schema (buildings, rooms, teachers, groups,
-                  courses, sessions, scenarios, plans, audit log)
-  seed.py         deterministic synthetic campus + pinned baseline conflicts
-  campus.py       campus load/serialisation + feasibility helpers
-  metrics.py      conflict, capacity, utilisation, energy and movement KPIs
-  simulation.py   counterfactual engine: validation, affected-set propagation
-  state.py        canonical baseline/effective campus state snapshots
-  difference.py   dependency-aware state diff, consequences and decisions
-  alerts.py       severity-graded alerts with resources, evidence and actions
-  recommendations.py  operational recommendations backed by measured metrics
-  severity.py     deterministic Low/Medium/High/Critical impact assessment
-  templates.py    seven campus-derived scenario templates
-  optimizer.py    CP-SAT model (room choices, integer starts, no-overlap),
-                  3 strategy plans, verified constructive fallback, audit
-  jobs.py         single-worker async job queue with progress + cancel
-  graph.py        dependency graph + bounded BFS impact analysis
-  explain.py      comparison rows, deltas, recommendation text
-  exports.py      CSV + printable HTML report
-  ai.py           Mirror AI provider layer: env config, Google client with
-                  primary/fallback models, deterministic rule engine
-  api.py          FastAPI routes (prefix /api)
-frontend/src/
-  pages/          one file per workspace screen
-  components/     design system (ui.tsx), charts, timetable grid, shell,
-                  schematic 3D campus (Three.js), guided tour
-  lib/            typed API client, query hooks, utilities
-  store/          Zustand app state (active run, toasts, preferences)
+```text
+backend/
+  app/             API routes, campus model, simulation, optimizer and AI
+  tests/           Backend tests
+frontend/
+  src/pages/       Application workspaces
+  src/components/  Shared UI, navigation, charts and campus visualization
+  src/lib/          API client, query hooks and utilities
+New Design/        Current interface concepts
+Old Design/        Archived interface concepts
+netlify.toml       Netlify build, API environment and SPA routing
+DEPLOYMENT.md      Render and Netlify deployment guide
 ```
 
-Hard constraints the solver must satisfy: room availability, instructor
-availability, room capacity, laboratory type/equipment fit, operating window
-and lab policy. Weekly teaching limits are validated before solving and
-rechecked by the independent audit. Energy, active-room use and student
-movement are soft objectives combined by user-controlled weights.
+## Data and limitations
 
-## 5. Screens
+- The included campus is synthetic; do not treat it as institutional data.
+- Energy is estimated from room ratings and scheduled hours, not measured from meters.
+- Movement estimates are timetable-derived; they do not track people in corridors.
+- The 3D campus is schematic and is not a surveyed architectural model.
+- The app is a single-operator showcase and does not provide authentication or multi-user access control.
+- Mirror AI uses the application’s own campus data and services. AI-generated responses are not an independent authority; proposals require confirmation before they are applied.
 
-Overview · Digital campus · Simulation studio · Dependency explorer ·
-Schedule optimizer · Mirror AI · Scenario comparison · Run history · Campus
-model · Method & evidence.
-
-## 6. Known limitations
-
-- The dataset is synthetic and clearly labelled everywhere it appears; it is
-  not institutional data.
-- Single-operator local mode: no authentication, no multi-user sync. Data is
-  stored only in the local database file.
-- Optimizer plans are reported as `FEASIBLE` unless CP-SAT proves `OPTIMAL`
-  within the time limit; the solver status is never rounded up. If CP-SAT
-  returns `UNKNOWN`, an independently audited constructive schedule is shown
-  as `FEASIBLE_HEURISTIC`, never as infeasible or optimal.
-- Student movement is computed per transition — walking feasibility, tight
-  transitions and unknown distances — and drawn on both the 2D plan and the 3D
-  twin. Congestion inside corridors is out of scope.
-- The Digital Campus 3D view is schematic massing built from the stored
-  footprints with one assumed storey height. It is not a surveyed or
-  architectural model, and the UI says so.
-- Mirror AI is an interface to the platform's own deterministic services, not
-  an independent authority. With no key configured it answers from a rule
-  engine and labels every answer as such; a provider failure falls back with an
-explicit error rather than a fabricated success.
-- Energy figures come from room power ratings × scheduled hours — a transparent
-  model, not a measured meter reading.
-- The campus footprint in *Digital campus* is illustrative geometry; capacities,
-  equipment, bookings and utilisation are real model data.
+For deployment setup, environment variables, health checks and troubleshooting, see [DEPLOYMENT.md](DEPLOYMENT.md).
