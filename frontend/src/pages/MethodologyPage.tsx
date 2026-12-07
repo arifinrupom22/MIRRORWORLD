@@ -137,6 +137,7 @@ function SdgTab() {
 
   const items: {
     code: string
+    alignment: string
     name: string
     target: string
     claim: string
@@ -145,58 +146,39 @@ function SdgTab() {
     to: string
   }[] = [
     {
-      code: 'SDG 4',
-      name: 'Quality education',
-      target: 'Target 4.3 — equal access to affordable technical and higher education',
-      claim:
-        'A campus keeps teaching when a building, laboratory or instructor is lost, instead of cancelling the contact hours of the cohorts that can least afford to lose them.',
-      measured:
-        'Displaced sessions per scenario, hard issues remaining after recovery, and the independent 9-point audit of every plan (capacity, facility fit, room/teacher/cohort collisions, availability, operating window).',
-      screen: 'Simulation studio → recovery plans',
-      to: '/simulation',
-    },
-    {
-      code: 'SDG 9',
+      code: 'SDG 9 · 9.1',
+      alignment: 'Primary alignment',
       name: 'Industry, innovation and infrastructure',
-      target: 'Target 9.1 — resilient infrastructure; Target 9.5 — research and technological capability',
+      target: 'Target 9.1 — resilient infrastructure that supports human well-being',
       claim:
-        'Extracts capacity from the rooms and laboratories a university already owns before anyone signs a construction contract, and proves the result with an auditable integer-programming model rather than a spreadsheet edit.',
+        'MIRRORWORLD models campus buildings, rooms and timetable dependencies, then tests whether existing campus resources can support an audited recovery plan after a disruption. This is operational resilience planning; the software does not build or retrofit physical infrastructure.',
       measured:
-        'Seat utilisation, active-room utilisation, seat headroom in the persisted campus model, and each plan’s solver status and audit result.',
+        'Available capacity, active-room utilisation, remaining hard-constraint issues, solver status and the independent feasibility audit for each plan.',
       screen: 'Schedule optimizer → plan audit',
       to: '/optimizer',
     },
     {
-      code: 'SDG 11',
-      name: 'Sustainable cities and communities',
-      target: 'Target 11.2 — safe, affordable and accessible movement; Target 11.3 — participatory, integrated planning',
+      code: 'SDG 4 · 4.3',
+      alignment: 'Related education outcome',
+      name: 'Quality education',
+      target: 'Target 4.3 — equal access to quality technical, vocational and tertiary education',
       claim:
-        'Treats student movement as a first-class planning constraint, so a recovered timetable is not “valid on paper” but physically walkable between buildings.',
+        'Recovering teaching sessions after a room, building or instructor disruption may support continuity of university education. The project does not measure affordability, equitable access or learning outcomes.',
       measured:
-        'Weekly student-distance, transitions per day, and tight or infeasible building transfers flagged by the movement engine at a stated 84 m/min walking assumption.',
-      screen: 'Digital campus → movement overlay',
-      to: '/campus',
+        'Sessions displaced by a disruption, sessions scheduled after recovery, and hard issues remaining in the audited plan.',
+      screen: 'Simulation studio → recovery plans',
+      to: '/simulation',
     },
     {
-      code: 'SDG 12',
+      code: 'SDG 12 · 12.2',
+      alignment: 'Exploratory estimate',
       name: 'Responsible consumption and production',
-      target: 'Target 12.2 — sustainable management and efficient use of natural resources',
+      target: 'Target 12.2 — efficient use of natural resources',
       claim:
-        'Every candidate timetable carries a modelled energy figure, so recovery options are compared on energy as well as on feasibility instead of on conflict counts alone.',
-      measured: `Modelled weekly energy is ${energy} on the baseline and is recomputed for every scenario, every plan and every comparison row.`,
+        'Recovery options include a modelled energy estimate. This can inform comparison, but does not demonstrate lower real-world resource use or energy savings.',
+      measured: `Estimated weekly energy is ${energy} on the baseline and is recalculated for scenarios and plans; the application has no meter readings.`,
       screen: 'Scenario comparison → energy rows',
       to: '/comparison',
-    },
-    {
-      code: 'SDG 13',
-      name: 'Climate action',
-      target: 'Target 13.2 — integrate climate measures into policy, strategy and planning',
-      claim:
-        'The optimizer can be weighted toward lower modelled energy, which turns a climate intention into a planning objective that appears in the decision record.',
-      measured:
-        'The energy delta between baseline, disrupted scenario and each recovery plan in the Difference Engine and comparison matrix.',
-      screen: 'Method & evidence → optimization weights',
-      to: '/method',
     },
   ]
 
@@ -207,8 +189,8 @@ function SdgTab() {
           <Globe2 className="h-4 w-4 text-cyan/80" /> Contribution to the Sustainable Development Goals
         </h2>
         <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
-          MIRRORWORLD is an institutional-planning tool, so its SDG contribution is operational rather than rhetorical:
-          each goal below names the decision it changes and the exact figure in this application that shows the change.
+          SDG links describe a potential contribution from this prototype, not measured progress toward a UN target.
+          Infrastructure resilience is the primary alignment; education continuity is related, while energy is an estimate.
         </p>
       </div>
 
@@ -218,6 +200,7 @@ function SdgTab() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="chip border-cyan/30 bg-cyan/10 text-cyan">{item.code}</span>
               <span className="text-[12px] font-semibold text-ink">{item.name}</span>
+              <span className="font-mono text-[8px] uppercase tracking-[0.06em] text-faint">{item.alignment}</span>
               <Link to={item.to} className="ml-auto inline-flex items-center gap-1 text-[10px] text-cyan hover:underline">
                 {item.screen} <ArrowRight className="h-3 w-3" />
               </Link>
@@ -234,13 +217,12 @@ function SdgTab() {
 
       <div className="rounded border border-warning/25 bg-warning/[0.06] p-3.5">
         <div className="flex items-center gap-2 text-[11px] font-medium text-warning">
-          <TriangleAlert className="h-3.5 w-3.5" /> What these claims deliberately do not say
+          <TriangleAlert className="h-3.5 w-3.5" /> What this evidence does not claim
         </div>
         <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">
           Energy is a model estimate derived from room power ratings and scheduled hours — it is not metered consumption.
-          Movement is timetable-derived at a stated walking speed, not tracked pedestrian data. Today the dataset is a
-          disclosed synthetic campus; the SDG figures above are the definitions a real deployment would report, and every
-          number shown in the application is recomputed from the persisted model rather than typed in.
+          Movement is timetable-derived, not tracked pedestrian data. The dataset is a disclosed synthetic campus, so
+          these outputs demonstrate the method and do not establish real campus impact, equal access or learning outcomes.
         </p>
       </div>
 

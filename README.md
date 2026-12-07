@@ -45,6 +45,18 @@ The workflow is:
 
 The demo uses a disclosed synthetic campus dataset. Results are derived from the stored model and are not presented as real university data.
 
+## SDG contribution
+
+The BCS ICT Fest Project Showcase asks projects to explain the problem they address, how they work, and their contribution to one or more SDGs. MIRRORWORLD's strongest alignment is **SDG 9 — Industry, Innovation and Infrastructure**, with **SDG 4 — Quality Education** as a related outcome. These are contribution pathways for a working prototype, not claims of measured institutional impact.
+
+| Alignment | Project connection | What the demo can show |
+| --- | --- | --- |
+| **Primary — SDG 9, Target 9.1** | The target concerns resilient infrastructure. MIRRORWORLD models campus rooms, buildings and timetable dependencies, then tests disruptions and searches for audited recovery plans using existing campus resources. This is operational resilience planning; it does not build or retrofit physical infrastructure. | Displaced sessions, remaining hard-constraint issues, solver status, feasibility audit and resource utilisation. |
+| **Related — SDG 4, Target 4.3** | The target concerns equal access to quality technical, vocational and tertiary education. Recovering teaching sessions after a disruption may support continuity of university education, but this project does not measure affordability, equitable access or learning outcomes. | Sessions affected by a disruption and sessions returned to a feasible schedule. |
+| **Exploratory — SDG 12, Target 12.2** | The optimizer includes an energy objective, but energy is estimated from room ratings and scheduled hours. It is not metered consumption and the demo has no verified energy-savings result. | Modelled energy comparisons only; use them as planning estimates, not proof of resource savings. |
+
+The campus dataset is synthetic, so these measures demonstrate the application’s method rather than real-world outcomes. See the official [BCS ICT Fest Project Showcase brief](https://www.bcsictfest.com/modules/project-showcasing), [UN SDG 9](https://sdgs.un.org/goals/goal9), [UN SDG 4](https://sdgs.un.org/goals/goal4) and [UN SDG 12](https://sdgs.un.org/goals/goal12) for the showcase requirements and target definitions.
+
 ## Explore the workspace
 
 | Workspace | What you can do |

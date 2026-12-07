@@ -734,17 +734,14 @@ function JudgeStrip() {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="telemetry text-cyan/80">Problem → recovery → evidence</span>
-            <Badge tone="info">SDG 4</Badge>
-            <Badge tone="neutral">SDG 9</Badge>
-            <Badge tone="violet">SDG 11</Badge>
-            <Badge tone="success">SDG 12</Badge>
-            <Badge tone="warning">SDG 13</Badge>
+            <Badge tone="info">Primary · SDG 9.1</Badge>
+            <Badge tone="neutral">Related · SDG 4.3</Badge>
           </div>
           <p className="mt-1.5 max-w-3xl text-[11.5px] leading-relaxed text-muted">
-            When a laboratory closes or enrolment jumps, the cascade — displaced cohorts, equipment clashes, workload
-            spikes, longer walks and wasted energy — stays invisible until teaching fails. MIRRORWORLD recomputes that
-            cascade from the persisted timetable, searches a CP-SAT recovery over the rooms and instructors the campus
-            already owns, and shows every trade-off with its evidence.
+            When a building, room or instructor becomes unavailable, MIRRORWORLD shows which sessions are affected,
+            searches for an audited CP-SAT recovery using the campus resources in its model, and makes the trade-offs
+            visible. This supports infrastructure resilience planning and may help protect teaching continuity; the
+            synthetic demo does not measure real-world SDG outcomes.
           </p>
         </div>
         <Link
